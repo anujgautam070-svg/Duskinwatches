@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duskin Watches | Premium Timepieces</title>
-    <!-- Luxury Fonts -->
+    <title>Duskin Watches | Timepieces</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
     <style>
-        /* Base & Luxury Theme Setup */
         * {
             margin: 0;
             padding: 0;
@@ -19,7 +17,7 @@
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
         }
-        
+
         /* Header / Navbar */
         header {
             background: rgba(5, 5, 5, 0.95);
@@ -58,7 +56,7 @@
         /* Hero Section */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.8)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1920') no-repeat center center/cover;
+            background: linear-gradient(rgba(5, 5, 5, 0.7), rgba(5, 5, 5, 0.85)), url('https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1920') no-repeat center center/cover;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -108,48 +106,54 @@
             font-family: 'Playfair Display', serif;
             font-size: 2.5rem;
             color: #D4AF37;
-            margin-bottom: 50px;
+            margin-bottom: 12px;
             letter-spacing: 2px;
+        }
+        .collections .section-sub {
+            color: #999999;
+            margin-bottom: 50px;
+            font-size: 0.95rem;
         }
         .watch-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1250px;
             margin: 0 auto;
         }
-        
         .watch-card {
             background: #0f0f0f;
-            border: 1px solid rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.06);
             padding: 20px;
-            transition: transform 0.4s ease, border-color 0.4s ease;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
             text-align: center;
             border-radius: 10px;
+            cursor: pointer;
         }
         .watch-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
         }
         .watch-img {
             width: 100%;
-            height: 300px;
+            height: 280px;
             object-fit: cover;
-            border-radius: 5px;
+            border-radius: 6px;
             margin-bottom: 15px;
             border: 1px solid rgba(255,255,255,0.1);
+            background: #141414;
         }
         .watch-card h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            margin-bottom: 10px;
+            font-size: 1.25rem;
+            margin-bottom: 8px;
             color: #ffffff;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
         .price-tag {
             color: #D4AF37;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 15px;
             font-weight: 600;
             letter-spacing: 1px;
@@ -158,23 +162,171 @@
             display: inline-block;
             background: transparent;
             color: #cccccc;
-            padding: 10px 25px;
+            padding: 10px 20px;
             border: 1px solid #555;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             transition: all 0.3s ease;
             cursor: pointer;
             width: 100%;
+            border-radius: 4px;
         }
+        .watch-card:hover .btn-small,
         .btn-small:hover {
             background: #D4AF37;
             color: #000;
             border-color: #D4AF37;
         }
 
-        /* Premium Contact Section */
+        /* Product Detail & 4-Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #111111;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 920px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 24px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            text-align: left;
+        }
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #555;
+            background: #1b1b1b;
+            color: #ffffff;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .close-btn:hover {
+            background: #D4AF37;
+            color: #000;
+            border-color: #D4AF37;
+        }
+        .modal-main-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #181818;
+        }
+        .gallery-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .nav-btn {
+            background: #1b1b1b;
+            color: #ffffff;
+            border: 1px solid #444;
+            padding: 6px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .nav-btn:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .img-count {
+            font-size: 0.85rem;
+            color: #aaaaaa;
+        }
+        .thumbs-title {
+            margin-top: 14px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .thumbs-grid img {
+            width: 100%;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            background: #181818;
+        }
+        .thumbs-grid img.active {
+            border-color: #D4AF37;
+        }
+        .modal-details h2 {
+            font-family: 'Playfair Display', serif;
+            color: #D4AF37;
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+            padding-right: 36px;
+        }
+        .modal-price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+        .modal-desc {
+            color: #cccccc;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .modal-specs {
+            list-style: none;
+            color: #b5b5b5;
+            font-size: 0.9rem;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+        .btn-whatsapp {
+            display: inline-block;
+            background: #D4AF37;
+            color: #050505;
+            font-weight: 700;
+            padding: 13px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .btn-whatsapp:hover {
+            background: #e5c158;
+        }
+
+        /* Contact Section */
         .contact-section {
             padding: 100px 20px;
             background: #050505;
@@ -213,9 +365,8 @@
             transform: translateY(-5px);
             border-color: #D4AF37;
         }
-        
         .contact-icon {
-            font-size: 1.3rem; 
+            font-size: 1.3rem;
             margin-bottom: 15px;
             color: #D4AF37;
         }
@@ -226,13 +377,13 @@
             text-transform: uppercase;
         }
         .contact-card a {
-            color: #ffffff; 
+            color: #ffffff;
             text-decoration: none;
             font-size: 0.95rem;
             transition: color 0.3s;
             letter-spacing: 1px;
             word-break: break-all;
-            display: block; 
+            display: block;
         }
         .contact-card a:hover {
             color: #D4AF37;
@@ -249,10 +400,16 @@
             border-top: 1px solid rgba(255,255,255,0.05);
         }
 
-        /* Mobile Responsive Design */
-        @media (max-width: 768px) {
+        @media (max-width: 780px) {
+            .modal-box {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+            .hero h1 {
+                font-size: 2.6rem;
+            }
             .contact-icon {
-                font-size: 1rem; 
+                font-size: 1rem;
                 margin-bottom: 10px;
             }
             .contact-card {
@@ -265,7 +422,7 @@
                 font-size: 0.85rem;
             }
             nav {
-                display: none; 
+                display: none;
             }
             header {
                 justify-content: center;
@@ -288,87 +445,59 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <h1>Master Every Second</h1>
-        <p>Precision Crafted 3D Designs & Timeless Elegance</p>
+        <p>Timeless Styles & Everyday Craftsmanship</p>
         <a href="#collections" class="btn-gold">Explore Collection</a>
     </section>
 
-    <!-- Collections Section (6 Watches with Updated JPEG Photos) -->
+    <!-- Collections Section -->
     <section id="collections" class="collections">
         <h2>Signature Series</h2>
-        <div class="watch-grid">
-            
-            <!-- Watch 1 -->
-            <div class="watch-card">
-                <img src="watch1.jpeg" alt="Duskin Mint Sunray" class="watch-img">
-                <h3>Duskin Mint Sunray</h3>
-                <p class="price-tag">₹ 1,099</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-            <!-- Watch 2 -->
-            <div class="watch-card">
-                <img src="watch2.jpeg" alt="Duskin Sky Cushion" class="watch-img">
-                <h3>Duskin Sky Cushion</h3>
-                <p class="price-tag">₹ 1,099</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-            <!-- Watch 3 -->
-            <div class="watch-card">
-                <img src="watch3.jpeg" alt="Duskin Eclipse Dial" class="watch-img">
-                <h3>Duskin Eclipse Dial</h3>
-                <p class="price-tag">₹ 599</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-            <!-- Watch 4 -->
-            <div class="watch-card">
-                <img src="watch4.jpeg" alt="Duskin Presidential Luxe" class="watch-img">
-                <h3>Duskin Presidential Luxe</h3>
-                <p class="price-tag">₹ 1,499</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-            <!-- Watch 5 -->
-            <div class="watch-card">
-                <img src="watch5.jpeg" alt="Duskin Aura Mesh" class="watch-img">
-                <h3>Duskin Aura Mesh</h3>
-                <p class="price-tag">₹ 1,099</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-            <!-- Watch 6 -->
-            <div class="watch-card">
-                <img src="watch6.jpeg" alt="Duskin Silver Radiance" class="watch-img">
-                <h3>Duskin Silver Radiance</h3>
-                <p class="price-tag">₹ 999</p>
-                <a href="#contact" class="btn-small">Enquire Now</a>
-            </div>
-
-        </div>
+        <p class="section-sub">Tap any watch to view all 4 photos & details</p>
+        <div class="watch-grid" id="watchGrid"></div>
     </section>
 
-    <!-- Premium Contact Section -->
+    <!-- Click Modal: 4 Images + Full Details -->
+    <div class="modal" id="watchModal" onclick="handleBackdropClick(event)">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+            <div>
+                <img id="modalMainImg" class="modal-main-img" src="" alt="Watch View">
+                <div class="gallery-nav">
+                    <button type="button" class="nav-btn" onclick="prevPhoto()">&#8592; Prev</button>
+                    <span class="img-count" id="imgCounter">Photo 1 of 4</span>
+                    <button type="button" class="nav-btn" onclick="nextPhoto()">Next &#8594;</button>
+                </div>
+                <div class="thumbs-title">All 4 Angles</div>
+                <div class="thumbs-grid" id="modalThumbs"></div>
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle"></h2>
+                <div class="modal-price" id="modalPrice"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+                <ul class="modal-specs" id="modalSpecs"></ul>
+                <a id="modalWhatsapp" class="btn-whatsapp" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
     <section id="contact" class="contact-section">
         <h2>Get In Touch</h2>
         <p class="subtitle">Experience personalized service for your next timepiece.</p>
-        
+
         <div class="contact-container">
-            <!-- Email -->
             <div class="contact-card">
                 <div class="contact-icon">✉️</div>
                 <h3>Email Us</h3>
                 <a href="mailto:Duskinwatches@gmail.com">Duskinwatches@gmail.com</a>
             </div>
 
-            <!-- WhatsApp -->
             <div class="contact-card">
                 <div class="contact-icon">💬</div>
                 <h3>WhatsApp</h3>
-                <a href="https://wa.me/919510753213" target="_blank">Message on WhatsApp</a>
+                <a href="https://wa.me/919510753213" target="_blank" rel="noopener">Message on WhatsApp</a>
             </div>
 
-            <!-- Call -->
             <div class="contact-card">
                 <div class="contact-icon">📞</div>
                 <h3>Call Us</h3>
@@ -382,5 +511,171 @@
         <p>&copy; 2026 Duskin Watches. All Rights Reserved.</p>
     </footer>
 
+    <script>
+        const whatsappNumber = "919510753213";
+
+        const watches = [
+            {
+                id: 1,
+                name: "Duskin Mint Sunray",
+                price: "₹ 699",
+                description: "Clean and everyday-ready watch designed for regular daily wear with comfortable wrist fit.",
+                specs: ["Quartz Analog Movement", "Daily Wear Fit", "Clean Dial Finish", "Checked Before Dispatch"]
+            },
+            {
+                id: 2,
+                name: "Duskin Sky Cushion",
+                price: "₹ 999",
+                description: "Well-balanced dial styling with a clean finish that suits casual outings and daily work.",
+                specs: ["Quartz Analog Movement", "Good Look / Smart Casual", "Comfortable Strap Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 3,
+                name: "Duskin Eclipse Dial",
+                price: "₹ 699",
+                description: "Lightweight practical watch built for simple daily use without extra bulk.",
+                specs: ["Quartz Analog Movement", "Everyday Classic", "Easy Clasp Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 4,
+                name: "Duskin Presidential Luxe",
+                price: "₹ 1,499",
+                description: "Attractive eye-catching design crafted to stand out on your wrist for special and daily wear.",
+                specs: ["Quartz Analog Movement", "High-Appeal Look", "Secure Wrist Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 5,
+                name: "Duskin Aura Mesh",
+                price: "₹ 999",
+                description: "Smart everyday dial appearance with a neat finish for regular wear.",
+                specs: ["Quartz Analog Movement", "Smart Casual Look", "Comfortable Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 6,
+                name: "Duskin Silver Radiance",
+                price: "₹ 1,499",
+                description: "Standout attractive finish with strong dial appeal for a bold wrist look.",
+                specs: ["Quartz Analog Movement", "Attractive Statement Look", "Durable Build", "Checked Before Dispatch"]
+            },
+            {
+                id: 7,
+                name: "Duskin Pulse 07",
+                price: "₹ 699",
+                description: "Simple, lightweight dial ideal for budget-friendly everyday wear.",
+                specs: ["Quartz Analog Movement", "Daily Starter Pick", "Soft Everyday Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 8,
+                name: "Duskin Luxe 08",
+                price: "₹ 1,499",
+                description: "Eye-catching timepiece with an attractive finish designed to stand out.",
+                specs: ["Quartz Analog Movement", "Attractive Finish", "Refined Wrist Fit", "Checked Before Dispatch"]
+            },
+            {
+                id: 9,
+                name: "Duskin Sport 09",
+                price: "₹ 999",
+                description: "Dependable daily watch with a clean, sporty look for regular movement.",
+                specs: ["Quartz Analog Movement", "Active Everyday Look", "Sturdy Strap", "Checked Before Dispatch"]
+            },
+            {
+                id: 10,
+                name: "Duskin Royale 10",
+                price: "₹ 1,499",
+                description: "Bold and attractive design for those who want extra visual appeal on their wrist.",
+                specs: ["Quartz Analog Movement", "Top Attractive Pick", "Comfortable All-Day Fit", "Checked Before Dispatch"]
+            }
+        ];
+
+        const grid = document.getElementById("watchGrid");
+        const modal = document.getElementById("watchModal");
+        const mainImg = document.getElementById("modalMainImg");
+        const thumbsBox = document.getElementById("modalThumbs");
+        const imgCounter = document.getElementById("imgCounter");
+
+        let activePhotos = [];
+        let activeIndex = 0;
+
+        function getWatchPhotos(watchId) {
+            return [1, 2, 3, 4].map((n) => `images/Watch ${watchId} - ${n}.jpg`);
+        }
+
+        watches.forEach((watch) => {
+            const firstPhoto = `images/Watch ${watch.id} - 1.jpg`;
+            const card = document.createElement("div");
+            card.className = "watch-card";
+            card.innerHTML = `
+                <img src="${firstPhoto}" alt="${watch.name}" class="watch-img" loading="lazy">
+                <h3>${watch.name}</h3>
+                <p class="price-tag">${watch.price}</p>
+                <span class="btn-small">View 4 Photos & Details</span>
+            `;
+            card.addEventListener("click", () => openWatchModal(watch));
+            grid.appendChild(card);
+        });
+
+        function renderModalGallery() {
+            mainImg.src = activePhotos[activeIndex];
+            imgCounter.textContent = `Photo ${activeIndex + 1} of ${activePhotos.length}`;
+            thumbsBox.innerHTML = "";
+
+            activePhotos.forEach((src, idx) => {
+                const thumb = document.createElement("img");
+                thumb.src = src;
+                thumb.alt = `${document.getElementById("modalTitle").textContent} photo ${idx + 1}`;
+                if (idx === activeIndex) thumb.classList.add("active");
+                thumb.addEventListener("click", () => {
+                    activeIndex = idx;
+                    renderModalGallery();
+                });
+                thumbsBox.appendChild(thumb);
+            });
+        }
+
+        function openWatchModal(watch) {
+            activePhotos = getWatchPhotos(watch.id);
+            activeIndex = 0;
+
+            document.getElementById("modalTitle").textContent = watch.name;
+            document.getElementById("modalPrice").textContent = watch.price;
+            document.getElementById("modalDesc").textContent = watch.description;
+            document.getElementById("modalSpecs").innerHTML = watch.specs.map((s) => `<li>• ${s}</li>`).join("");
+
+            const msg = encodeURIComponent(`Hi Duskin Watches, mujhe ${watch.name} (${watch.price}) ke baare mein jaankari / order chahiye.`);
+            document.getElementById("modalWhatsapp").href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+
+            renderModalGallery();
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function prevPhoto() {
+            if (!activePhotos.length) return;
+            activeIndex = (activeIndex - 1 + activePhotos.length) % activePhotos.length;
+            renderModalGallery();
+        }
+
+        function nextPhoto() {
+            if (!activePhotos.length) return;
+            activeIndex = (activeIndex + 1) % activePhotos.length;
+            renderModalGallery();
+        }
+
+        function closeModal() {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === modal) closeModal();
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains("active")) return;
+            if (e.key === "Escape") closeModal();
+            if (e.key === "ArrowLeft") prevPhoto();
+            if (e.key === "ArrowRight") nextPhoto();
+        });
+    </script>
 </body>
 </html>
